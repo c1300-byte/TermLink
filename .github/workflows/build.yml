@@ -34,6 +34,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: linux-and-roku, path: artifacts }
       - run: mkdir -p dist native/build/windows-x86_64 && cp artifacts/dist/*.jar dist/ && cp artifacts/native/build/windows-x86_64/rtconpty.exe native/build/windows-x86_64/
+      - run: choco install nsis -y --no-progress
       - run: MAKENSIS="/c/Program Files (x86)/NSIS/makensis.exe" ./scripts/build-windows-installer.sh
       - uses: actions/upload-artifact@v4
         with: { name: windows-installer, path: dist/RokuTerminal-Server-Setup.exe }
