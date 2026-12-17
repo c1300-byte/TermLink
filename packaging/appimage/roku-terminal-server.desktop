@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Roku Terminal Server
+Comment=Use this computer's shells from a Roku TV
+Exec=roku-terminal-server run
+Icon=roku-terminal-server
+Terminal=true
+Categories=Network;System;TerminalEmulator;

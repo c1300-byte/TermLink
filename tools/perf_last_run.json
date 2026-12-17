@@ -1,0 +1,11 @@
+{
+ "rss_idle_mb": 65.5,
+ "idle_bytes_per_min": 43,
+ "bytes_per_echoed_keystroke": 132,
+ "bytes_full_redraw_vim_116x30": 2140,
+ "flood_seq_200k_bytes_sent_to_tv": 4764,
+ "flood_cpu_seconds": 0.16,
+ "rss_one_session_mb": 85.7,
+ "rss_ten_sessions_mb": 87.6,
+ "idle_cpu_percent_10_sessions": 0.15
+}

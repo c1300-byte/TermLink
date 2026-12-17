@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roku Terminal - network connection to one host server (runs on its own thread).
+     Copyright (C) 2026 Roku Terminal contributors. SPDX-License-Identifier: GPL-3.0-or-later -->
+<component name="ConnectionTask" extends="Task">
+    <interface>
+        <!-- in: {op:"connect", ...} | {op:"send", msgs:[...]} | {op:"password", value} | {op:"disconnect"} | {op:"abort"} -->
+        <field id="cmd" type="assocarray" alwaysNotify="true" />
+        <!-- out: {list:[server messages]} (batched) -->
+        <field id="incoming" type="assocarray" alwaysNotify="true" />
+        <!-- out: {state, msg, transport, ...}
+             states: connecting, verifying, open, needPassword, ready, closing, closed, lost, failed -->
+        <field id="status" type="assocarray" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/common/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/tasks/ConnectionTask.brs" />
+</component>

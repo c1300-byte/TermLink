@@ -1,0 +1,21 @@
+# Roku Terminal host server - systemd USER service (runs as you, with your shells and files).
+#   systemctl --user enable --now roku-terminal
+#   loginctl enable-linger "$USER"     # keep running after you log out / without logging in
+[Unit]
+Description=Roku Terminal host server
+Documentation=https://github.com/roku-terminal/roku-terminal
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/roku-terminal-server run
+ExecStop=/usr/bin/roku-terminal-server stop
+# Give terminals time for the graceful hang-up / terminate sequence
+TimeoutStopSec=30
+KillMode=mixed
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

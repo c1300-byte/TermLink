@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roku Terminal - main scene: navigation between screens, connection lifecycle.
+     Copyright (C) 2026 Roku Terminal contributors. SPDX-License-Identifier: GPL-3.0-or-later -->
+<component name="MainScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/components/common/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+    <children>
+        <ComputerList id="list" />
+        <TerminalScreen id="term" visible="false" />
+        <Rectangle id="dim" visible="false" />
+        <MenuList id="dialog" visible="false" />
+        <OnScreenKeyboard id="field" visible="false" mode="field" />
+        <Notifications id="notes" />
+    </children>
+</component>

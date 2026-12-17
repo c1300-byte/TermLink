@@ -1,0 +1,39 @@
+# Builds and tests every artifact. Untested until first run on GitHub Actions.
+name: build
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: pip install ziglang
+      - run: npm install -g brighterscript@0.73.9
+      - run: sudo apt-get update && sudo apt-get install -y vim nano zsh fish
+      - run: ./scripts/build-all.sh
+      - run: python3 tools/e2e_test.py
+      - run: ./scripts/build-appimage.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-and-roku
+          path: |
+            dist/*.jar
+            dist/*.deb
+            dist/*.AppImage
+            dist/RokuTerminal-Roku.zip
+            native/build/windows-x86_64/rtconpty.exe
+  windows:
+    needs: linux
+    runs-on: windows-latest
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: linux-and-roku, path: artifacts }
+      - run: mkdir -p dist native/build/windows-x86_64 && cp artifacts/dist/*.jar dist/ && cp artifacts/native/build/windows-x86_64/rtconpty.exe native/build/windows-x86_64/
+      - run: MAKENSIS="/c/Program Files (x86)/NSIS/makensis.exe" ./scripts/build-windows-installer.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: windows-installer, path: dist/RokuTerminal-Server-Setup.exe }

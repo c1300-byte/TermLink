@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roku Terminal - terminal-focused on-screen keyboard.
+     Copyright (C) 2026 Roku Terminal contributors. SPDX-License-Identifier: GPL-3.0-or-later -->
+<component name="OnScreenKeyboard" extends="Group">
+    <interface>
+        <!-- "terminal": compose and send to the terminal;  "field": edit a text value -->
+        <field id="mode" type="string" value="terminal" />
+        <field id="title" type="string" />
+        <field id="text" type="string" />
+        <field id="direct" type="boolean" value="false" />
+        <field id="clipboard" type="string" />
+        <field id="hint" type="string" />
+        <!-- out:
+             {type:"text", text, enter}      send composed text (terminal mode)
+             {type:"key", key, mods}         send one key (direct mode / Ctrl / Alt)
+             {type:"keybinds"} {type:"close"} {type:"move"}
+             {type:"done", ok, text}         field mode result -->
+        <field id="action" type="assocarray" alwaysNotify="true" />
+        <field id="kbWidth" type="float" />
+        <field id="kbHeight" type="float" />
+        <function name="start" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/common/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/OnScreenKeyboard.brs" />
+</component>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roku Terminal - terminal screen: tabs, split view, keyboard, keybinds, menu.
+     Copyright (C) 2026 Roku Terminal contributors. SPDX-License-Identifier: GPL-3.0-or-later -->
+<component name="TerminalScreen" extends="Group">
+    <interface>
+        <field id="conn" type="node" />
+        <field id="clipboard" type="string" />
+        <!-- out: {type:"disconnect"} {type:"reconnect"} {type:"computers"} {type:"settings"} {type:"notify", msg, important} -->
+        <field id="request" type="assocarray" alwaysNotify="true" />
+        <function name="begin" />
+        <function name="connectionLost" />
+        <function name="relayout" />
+        <function name="handleMessages" />
+        <function name="playAsEnter" />
+        <function name="refocus" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/common/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/TerminalScreen.brs" />
+    <children>
+        <Rectangle id="bg" />
+        <Group id="tabBar" />
+        <TerminalPane id="pane0" />
+        <TerminalPane id="pane1" visible="false" />
+        <Group id="statusBar" />
+        <Group id="lostBox" visible="false" />
+        <MenuList id="menu" visible="false" />
+        <KeybindPanel id="keys" visible="false" />
+        <OnScreenKeyboard id="osk" visible="false" />
+    </children>
+</component>

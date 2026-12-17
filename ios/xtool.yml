@@ -1,0 +1,6 @@
+version: 1
+# Change the bundle ID to something unique to you (free Apple IDs need a unique ID).
+bundleID: org.termlink.app
+product: TermLink
+infoPath: TermLink-Info.plist
+iconPath: Resources/AppIcon.png

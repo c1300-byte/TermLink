@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roku Terminal - notification stack. Ordinary: 10 s, important: 30 s; all dismissible.
+     Copyright (C) 2026 Roku Terminal contributors. SPDX-License-Identifier: GPL-3.0-or-later -->
+<component name="Notifications" extends="Group">
+    <interface>
+        <field id="boxWidth" type="float" value="460" />
+        <field id="count" type="integer" value="0" />
+        <function name="notify" />
+        <function name="dismissNewest" />
+        <function name="dismissAll" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/common/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/Notifications.brs" />
+</component>

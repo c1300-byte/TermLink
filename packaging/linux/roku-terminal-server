@@ -1,0 +1,31 @@
+#!/bin/sh
+# Roku Terminal host server launcher (Linux).  SPDX-License-Identifier: GPL-3.0-or-later
+#   roku-terminal-server [run]   run in the foreground
+#   roku-terminal-server start   run detached in the background (keeps running when the terminal closes)
+#   roku-terminal-server stop | status | password | devices | revoke ... (see 'help')
+set -eu
+HERE="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+JAR=""
+for c in "$HERE/../lib/roku-terminal/roku-terminal-server.jar" "$HERE/roku-terminal-server.jar" "/usr/lib/roku-terminal/roku-terminal-server.jar"; do
+  if [ -f "$c" ]; then JAR="$c"; break; fi
+done
+[ -n "$JAR" ] || { echo "roku-terminal-server.jar not found" >&2; exit 1; }
+if [ -n "${ROKU_TERMINAL_JAVA:-}" ]; then JAVA="$ROKU_TERMINAL_JAVA"
+elif [ -x "$HERE/../lib/roku-terminal/jre/bin/java" ]; then JAVA="$HERE/../lib/roku-terminal/jre/bin/java"
+elif [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/java" ]; then JAVA="$JAVA_HOME/bin/java"
+else JAVA="$(command -v java || true)"; fi
+[ -n "$JAVA" ] || { echo "Java 17 or newer is required (e.g. sudo apt install default-jre-headless)" >&2; exit 1; }
+JOPTS="-XX:+UseSerialGC -Xss512k -XX:TieredStopAtLevel=1 -Xshare:auto"
+START=0
+for a in "$@"; do
+  shift
+  if [ "$a" = "start" ] && [ $START = 0 ]; then START=1; else set -- "$@" "$a"; fi
+done
+if [ $START = 1 ]; then
+  LOGDIR="${XDG_STATE_HOME:-$HOME/.local/state}/roku-terminal"; mkdir -p "$LOGDIR"
+  setsid -f "$JAVA" $JOPTS -jar "$JAR" "$@" run >>"$LOGDIR/console.log" 2>&1 </dev/null
+  echo "Roku Terminal server started in the background (console output: $LOGDIR/console.log)."
+  echo "Use 'roku-terminal-server status' / 'password' / 'stop'."
+  exit 0
+fi
+exec "$JAVA" $JOPTS -jar "$JAR" "$@"

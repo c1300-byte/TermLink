@@ -1,0 +1,22 @@
+# Roku Terminal host server - SYSTEM service template, one instance per user account.
+#   sudo systemctl enable --now roku-terminal@alice
+# The shells run as that user (never as root unless you choose root@).
+[Unit]
+Description=Roku Terminal host server for %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+PAMName=login
+WorkingDirectory=~
+ExecStart=/usr/bin/roku-terminal-server run
+ExecStop=/usr/bin/roku-terminal-server stop
+TimeoutStopSec=30
+KillMode=mixed
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

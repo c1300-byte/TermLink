@@ -1,0 +1,40 @@
+x27 Test-only replay task used for the simulator renderer test (docs/TESTING.md). Not packaged.
+' TEST BUILD ONLY: replays frames recorded from a real server (tools/record_frames.py)
+' so the renderer can be checked in a simulator whose Task sockets do not work.
+sub init()
+    m.top.functionName = "taskMain"
+end sub
+sub taskMain()
+    m.port = CreateObject("roMessagePort")
+    m.top.observeField("cmd", m.port)
+    rec = ParseJson(ReadAsciiFile("pkg:/tests/frames.json"))
+    idx = 0
+    while true
+        ev = wait(0, m.port)
+        if type(ev) = "roSGNodeEvent" then
+            c = ev.getData()
+            if c.op = "connect" then
+                m.top.status = { state: "open", msg: "Connected, identifying...", transport: "tcp" }
+                m.top.status = { state: "ready", msg: "Connected", transport: "tcp", welcome: rec.welcome, readyMsg: rec.ready }
+            else if c.op = "send" then
+                out = []
+                for each j in c.msgs
+                    if j.t = "open" then
+                        out.Push({ t: "opened", ref: j.ref, s: 1, shell: "bash", shellName: rec.shellName, cols: 116, rows: 30 })
+                    else if j.t = "view" then
+                        f = rec.frames[idx]
+                        f.s = 1
+                        f.full = true
+                        out.Push(f)
+                    else if j.t = "key" and j.k = "Enter" then
+                        idx = (idx + 1) mod rec.frames.Count()
+                        f = rec.frames[idx]
+                        f.s = 1
+                        out.Push(f)
+                    end if
+                end for
+                if out.Count() > 0 then m.top.incoming = { list: out }
+            end if
+        end if
+    end while
+end sub

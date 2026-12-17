@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roku Terminal - computer selection screen.
+     Copyright (C) 2026 Roku Terminal contributors. SPDX-License-Identifier: GPL-3.0-or-later -->
+<component name="ComputerList" extends="Group">
+    <interface>
+        <!-- entries: [{name, sub, ip, os, ping, version, security, lastUsed, kind}] -->
+        <field id="entries" type="array" onChange="render" />
+        <field id="status" type="string" onChange="render" />
+        <!-- out: {kind:"entry", index} | {kind:"action", a:"add"|"settings"|"refresh"} -->
+        <field id="chosen" type="assocarray" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/common/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/ComputerList.brs" />
+</component>

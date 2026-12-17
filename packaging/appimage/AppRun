@@ -1,0 +1,5 @@
+#!/bin/sh
+# AppImage entry point: same commands as roku-terminal-server (run, start, stop, status, password ...)
+HERE="$(dirname "$(readlink -f "$0")")"
+export ROKU_TERMINAL_JAVA="$HERE/usr/lib/roku-terminal/jre/bin/java"
+exec "$HERE/usr/bin/roku-terminal-server" "$@"

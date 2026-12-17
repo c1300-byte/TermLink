@@ -1,0 +1,13 @@
+server/build/
+native/build/
+build/
+dist/
+packaging/windows/stage/
+*.class
+*.log
+.DS_Store
+ios/.build/
+ios/xtool/
+*.ipa
+android/build/
+*.apk

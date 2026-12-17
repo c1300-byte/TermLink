@@ -1,0 +1,152 @@
+[
+ {
+  "name": "discovery probe answered (UDP)",
+  "pass": true,
+  "detail": "ping 1.21 ms, name=vm, os=Linux 6.18.44-fc-v2771"
+ },
+ {
+  "name": "wss: local connect, open shell, run command",
+  "pass": true,
+  "detail": "shell=Bash"
+ },
+ {
+  "name": "input latency measurement (wss)",
+  "pass": true,
+  "detail": "keystroke->echo frame: median 6.6 ms, max 53.9 ms (loopback)"
+ },
+ {
+  "name": "resize propagates to PTY (stty size)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "history (Up), Backspace, Ctrl+C",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "ANSI colors: 16-color, bold, truecolor",
+  "pass": true,
+  "detail": "red fg=1, blue bg=4 bold, truecolor ok"
+ },
+ {
+  "name": "tabs: independent sessions, cwd, environment",
+  "pass": true,
+  "detail": "independent cwd + environment"
+ },
+ {
+  "name": "programs keep running in background tabs",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "scrollback (host-side, 100 lines up)",
+  "pass": true,
+  "detail": "history=261 lines"
+ },
+ {
+  "name": "vim: full-screen editing, arrows in app mode",
+  "pass": true,
+  "detail": "insert/escape/arrow/:wq -> file correct"
+ },
+ {
+  "name": "nano: full-screen editing with Ctrl keys",
+  "pass": true,
+  "detail": "Ctrl+O / Ctrl+X -> file correct"
+ },
+ {
+  "name": "clipboard host->TV via OSC 52",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "clipboard host->TV via CLI ('clip')",
+  "pass": true,
+  "detail": "Sent 8 characters to 1 connected TV(s)"
+ },
+ {
+  "name": "admin CLI status/devices list connected TV",
+  "pass": true,
+  "detail": "Encryption: preferred   terminals open: 2   heap used: 14 MB"
+ },
+ {
+  "name": "one shell crashing does not affect others",
+  "pass": true,
+  "detail": "exit reason: terminated by signal 9"
+ },
+ {
+  "name": "sessions.max limit enforced with explanation",
+  "pass": true,
+  "detail": "5 extra opened before: The computer allows at most 6 terminals at once (sessions.ma"
+ },
+ {
+  "name": "intentional disconnect: graceful shutdown, byeok",
+  "pass": true,
+  "detail": "graceful close took 0.06s"
+ },
+ {
+  "name": "unexpected disconnect: sessions closed, not restored",
+  "pass": true,
+  "detail": "terminals closed, not restored"
+ },
+ {
+  "name": "https long-poll transport end to end",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "plain TCP (encryption=preferred) with warning",
+  "pass": true,
+  "detail": "warning shown: This connection is NOT encrypted. Anyone"
+ },
+ {
+  "name": "version mismatch warns but connects",
+  "pass": true,
+  "detail": "warned, not refused"
+ },
+ {
+  "name": "idle CPU / memory (no clients)",
+  "pass": true,
+  "detail": "idle CPU 0.30% over 10s, RSS 113 MB"
+ },
+ {
+  "name": "encryption=required refuses plain TCP",
+  "pass": true,
+  "detail": "This server requires an encrypted connection. Choose 'Encryp"
+ },
+ {
+  "name": "remote first contact: CA verified via password MAC",
+  "pass": true,
+  "detail": "CA certificate verified with password HMAC"
+ },
+ {
+  "name": "pairing with wrong password rejected",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "pairing with correct password -> device token",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "paired TV reconnects with token (no password)",
+  "pass": true,
+  "detail": "reconnected without password after regeneration"
+ },
+ {
+  "name": "admin revoke disconnects immediately and blocks",
+  "pass": true,
+  "detail": "Revoked TestTV (dev-pair); disconnected 1 connection(s)"
+ },
+ {
+  "name": "repeated failures temporarily block the address",
+  "pass": true,
+  "detail": "Too many failed attempts. Try again in 10 minute(s)."
+ },
+ {
+  "name": "startup time (warm, existing certificate)",
+  "pass": true,
+  "detail": "warm start to ready: 0.48s (JVM launch included); ROKU TERMINAL SERVER 0.1.0  -  ready in 373 ms"
+ }
+]

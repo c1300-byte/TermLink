@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roku Terminal - generic retro menu / form list.
+     Copyright (C) 2026 Roku Terminal contributors. SPDX-License-Identifier: GPL-3.0-or-later -->
+<component name="MenuList" extends="Group">
+    <interface>
+        <!-- items: [{label, value (optional, shown right; LEFT/RIGHT change it), hint, disabled}] -->
+        <field id="items" type="array" onChange="render" />
+        <field id="title" type="string" onChange="render" />
+        <field id="subtitle" type="string" onChange="render" />
+        <field id="boxWidth" type="float" value="640" />
+        <field id="maxVisible" type="integer" value="11" />
+        <field id="focusIndex" type="integer" value="0" onChange="render" />
+        <field id="selected" type="integer" alwaysNotify="true" />
+        <field id="cycled" type="assocarray" alwaysNotify="true" />
+        <field id="cancelled" type="boolean" alwaysNotify="true" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/common/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/MenuList.brs" />
+</component>

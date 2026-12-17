@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roku Terminal - renders one terminal screen from server frames.
+     Copyright (C) 2026 Roku Terminal contributors. SPDX-License-Identifier: GPL-3.0-or-later -->
+<component name="TerminalPane" extends="Group">
+    <interface>
+        <field id="paneWidth" type="float" />
+        <field id="paneHeight" type="float" />
+        <field id="active" type="boolean" value="true" onChange="drawBorder" />
+        <field id="sid" type="integer" value="-1" />
+        <function name="setup" />
+        <function name="gridSize" />
+        <function name="applyFrame" />
+        <function name="setOverlay" />
+        <function name="reset" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/common/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/TerminalPane.brs" />
+</component>

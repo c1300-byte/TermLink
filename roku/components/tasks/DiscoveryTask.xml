@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roku Terminal - computer discovery and ping (own thread).
+     Copyright (C) 2026 Roku Terminal contributors. SPDX-License-Identifier: GPL-3.0-or-later -->
+<component name="DiscoveryTask" extends="Task">
+    <interface>
+        <!-- in: saved profiles to ping: [{key, host, tlsPort, tcpPort, transport}] -->
+        <field id="profiles" type="array" />
+        <field id="refresh" type="boolean" alwaysNotify="true" />
+        <field id="discoveryPort" type="integer" value="47620" />
+        <!-- out: computers found on the local network: [{id, name, os, version, ip, ping, enc, tls, tcp, fp, proto}] -->
+        <field id="computers" type="array" />
+        <!-- out: ping results for saved profiles: {key: {online, ping, info}} -->
+        <field id="pings" type="assocarray" />
+        <field id="note" type="string" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/common/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/tasks/DiscoveryTask.brs" />
+</component>

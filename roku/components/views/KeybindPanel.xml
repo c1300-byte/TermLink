@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Roku Terminal - configurable keybind panel with editor.
+     Copyright (C) 2026 Roku Terminal contributors. SPDX-License-Identifier: GPL-3.0-or-later -->
+<component name="KeybindPanel" extends="Group">
+    <interface>
+        <!-- out: {type:"exec", bind} | {type:"close"} -->
+        <field id="action" type="assocarray" alwaysNotify="true" />
+        <field id="panelWidth" type="float" />
+        <function name="open" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/common/Util.brs" />
+    <script type="text/brightscript" uri="pkg:/components/views/KeybindPanel.brs" />
+    <children>
+        <Group id="gridGroup" />
+        <MenuList id="editor" visible="false" />
+        <OnScreenKeyboard id="osk" visible="false" mode="field" />
+    </children>
+</component>

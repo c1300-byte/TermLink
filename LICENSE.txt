@@ -1,0 +1,164 @@
+Project: TermLink  
+Author: Carsen Bagford  
+Copyright: © 2026 Carsen Bagford  
+License: GNU General Public License v3.0 (GPL-3.0-only)
+
+AI Development Acknowledgment:** Claude by Anthropic was used as an AI-assisted development tool for portions of the source code and project documentation.
+
+---
+
+1. Overview
+
+TermLink is free and open-source software distributed under the GNU General Public License version 3.0.
+
+This means you are free to use, study, modify, and redistribute TermLink, provided that you follow the requirements of the GPL-3.0 license.
+
+Free software does not necessarily mean software that must be provided without charge. You may sell copies or charge for distribution and services, subject to the license terms.
+
+2. What You Are Allowed To Do
+
+You are permitted to:
+
+- Download and use TermLink without paying a licensing fee.
+- Use TermLink for personal, educational, research, or commercial purposes.
+- Examine and study the source code.
+- Modify the source code to suit your needs.
+- Create your own modified versions of TermLink.
+- Distribute original or modified copies.
+- Charge money for distributing TermLink or providing services related to it.
+- Include TermLink in larger projects, subject to applicable GPL requirements.
+
+3. What You MUST Do
+
+If you redistribute TermLink or a modified version of it, you must follow these important requirements:
+
+3.1 Preserve Copyright Notices
+
+You must retain existing copyright notices and attribution information.
+
+You must not remove or deliberately obscure the original author's copyright information.
+
+Original copyright attribution:
+
+Copyright (C) 2026 Carsen Bagford.
+
+3.2 Include the GPL-3.0 License
+
+You must provide recipients with a copy of the complete GNU General Public License version 3.0.
+
+Do not replace the original license with a custom license or remove its terms.
+
+3.3 Provide Access to Source Code
+
+If you distribute compiled versions of TermLink, you must also provide access to the corresponding source code in accordance with the GPL-3.0 requirements.
+
+This includes modified source code and the materials required to generate and install the distributed executable, subject to the license's definitions and exceptions.
+
+3.4 Identify Your Modifications
+
+If you modify TermLink and redistribute your modified version, you must:
+
+- Clearly indicate that you modified the software.
+- Include a relevant date describing when the modifications were made.
+- Avoid presenting your modified version as an untouched original release.
+
+3.5 Keep Derivative Works Under the GPL
+
+If you distribute a work based on TermLink that is covered by the GPL's copyleft requirements, you must license the covered work as a whole under GPL-3.0.
+
+You cannot distribute such a modified version under a proprietary license that prevents recipients from exercising their GPL rights.
+
+3.6 Preserve Existing Notices
+
+You must retain applicable license notices, copyright notices, and warranty disclaimers.
+
+You cannot remove the legal notices that accompany the original software.
+
+4. What You MUST NOT Do
+
+The following are examples of actions that are not permitted under the license:
+
+- Remove the original copyright notices.
+- Redistribute TermLink while withholding the required source code.
+- Distribute modified GPL-covered versions under incompatible proprietary terms.
+- Remove the GPL license and pretend the software is exclusively your own.
+- Impose additional restrictions that prevent recipients from exercising their GPL rights.
+- Misrepresent an unmodified original release as your own independent work.
+
+5. Commercial Use
+
+Commercial use is permitted.
+
+You may:
+
+- Sell TermLink.
+- Charge customers for installation or configuration.
+- Offer paid technical support.
+- Include TermLink in commercial distributions.
+
+However, charging money does not remove the GPL requirements.
+
+Recipients must retain their rights under GPL-3.0, including their rights to modify and redistribute covered software.
+
+6. Private Modifications
+
+You are allowed to modify TermLink for your own private use without publishing your modifications.
+
+The GPL generally does not require you to publish modifications that you never distribute.
+
+However, if you distribute a modified version, the applicable GPL requirements take effect.
+
+7. Trademarks and Project Identity
+
+The GPL grants copyright permissions. It does not automatically grant permission to use someone else's trademarks or imply endorsement.
+
+You may identify your software as being based on TermLink, but you should not falsely claim to be the original author or official project maintainer.
+
+8. Third-Party Dependencies
+
+TermLink may depend on third-party software, libraries, and tools.
+
+Each dependency may have its own license and requirements.
+
+You are responsible for respecting the licenses of third-party components you redistribute alongside TermLink.
+
+The TermLink GPL license does not automatically replace the licenses of independent third-party components.
+
+9. Warranty and Liability
+
+TermLink is provided WITHOUT ANY WARRANTY, to the extent permitted by applicable law.
+
+This includes, but is not limited to:
+
+- No guarantee that the software will work correctly in every environment.
+- No guarantee that the software will be free of bugs or errors.
+- No guarantee of uninterrupted availability or operation.
+- No guarantee that the software will meet your particular requirements.
+
+The author provides the software without warranty as described in the complete GPL-3.0 license.
+
+See Sections 15 and 16 of the official GPL-3.0 document for the complete warranty and liability provisions.
+
+10. Important Notice
+
+This document is a simplified explanation of some important GPL-3.0 requirements.
+
+It is NOT a replacement for the actual GNU General Public License.
+
+If anything in this guide conflicts with the official GPL-3.0 license, the official license takes precedence.
+
+You are responsible for understanding and complying with the complete license when using, modifying, or redistributing TermLink.
+
+---
+
+Official License
+
+GNU General Public License v3.0:
+
+https://www.gnu.org/licenses/gpl-3.0.html
+
+SPDX License Identifier:** `GPL-3.0-only
+
+Copyright (C) 2026 Carsen Bagford.
+
+TermLink is open-source software. Enjoy it, improve it, and share it responsibly.
