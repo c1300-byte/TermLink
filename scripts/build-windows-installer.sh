@@ -14,7 +14,7 @@ W="$ROOT/packaging/windows"; S="$W/stage"
 rm -rf "$S" "$ROOT/build/win-dl"; mkdir -p "$S/native/windows-x86_64" "$ROOT/build/win-dl"
 curl -fsSL -o "$ROOT/build/win-dl/jre.zip" "$JRE_URL"
 curl -fsSL -o "$S/RokuTerminalService.exe" "$WINSW_URL"
-(cd "$ROOT/build/win-dl" && unzip -q jre.zip && mv jdk-*-jre "$S/jre")
+(cd "$ROOT/build/win-dl" && { unzip -q jre.zip 2>/dev/null || 7z x -y jre.zip >/dev/null || python -m zipfile -e jre.zip .; } && mv jdk-*-jre "$S/jre")
 cp "$ROOT/dist/roku-terminal-server.jar" "$S/"
 cp "$ROOT/native/build/windows-x86_64/rtconpty.exe" "$S/native/windows-x86_64/"
 cp "$ROOT/LICENSE" "$S/LICENSE.txt"
